@@ -1,6 +1,6 @@
 # Photo Sudoku Reader
 
-A computer-vision project that processes a photo of a printed Sudoku puzzle. The current notebook implements image preprocessing, grid detection, cell extraction, and blank-versus-marked cell detection.
+A computer vision project developed using Python and OpenCV that automatically detects, recognizes, and solves printed Sudoku puzzles from photographs. The system combines image processing, machine learning, and backtracking to recognize the given digits, solve the puzzle, and overlay the missing numbers onto the original photograph.
 
 ## Current implementation
 
@@ -11,6 +11,12 @@ The notebook, [`sudoku_reader.ipynb`](./sudoku_reader.ipynb), currently:
 3. Estimates the grid corners, applies a perspective warp, and divides the result into 81 cells.
 4. Thresholds and morphologically cleans each cell.
 5. Crops cell borders and uses connected components to classify each cell as empty or containing a mark. It prints a 9-by-9 occupancy grid and displays the cropped cells for visual inspection.
+6. Trains and compares K-Nearest Neighbors (KNN), Support Vector Machine (SVM), and Neural Network (NN) classifiers, each with and without Principal Component Analysis (PCA).
+7. Uses recursive backtracking to solve the recognized puzzle and overlays the missing digits onto the original photograph.
+
+## Dataset
+The dataset contains 15 photographs of different printed Sudoku puzzles taken under varying camera angles and lighting conditions. Puzzles 1-10 are used for classifier training, and puzzles 11-15 are used for held out evaluation
+
 
 On the current `img1.jpg` sample, the blank-cell detector reports 48 empty cells and 33 marked cells. This is a blank-versus-marked check only; it does not identify which digit is present.
 
@@ -26,21 +32,19 @@ Restart the kernel after installation, then run the notebook cells from top to b
 
 ## Running the notebook
 
-Open `sudoku_reader.ipynb` in VS Code, select a Python kernel with the required packages, and choose **Run All**. The notebook uses a path relative to the `Sudoku-Reader` directory:
-
-```python
+The notebook initially loads:
 image_path = "data/img1.jpg"
-```
 
-Change `image_path` to use another image in `data/`. The current `data/` folder contains `img1.jpg`, `img2.png`, and `img3.png`.
+To test another Sudoku photograph, change the path, for example:
+image_path = "photos/sudoku11.jpeg"
 
-## Current limitations and remaining work
+For classifier training and evaluation, the project uses:
+photos_manifest.csv — identifies image paths, puzzle IDs, and training/testing splits.
+Sudoku_Puzzles_Ground_Truth.csv — contains the original puzzle digits and correct solutions.
+photos/ — contains the 15 photographed Sudoku puzzles.
 
-- The pipeline has been run on `img1.jpg`; the blank-cell threshold has not yet been validated across all available photos.
-- Only three image files are currently present. The project description calls for at least 15 different puzzle photos and a separate digit test set.
-- Digit recognition is not implemented. Training data generation and comparison of KNN, SVM, and a small neural network, with and without PCA, remain to be done.
-- Sudoku solving and drawing the solution back onto the original photo are not implemented.
-- Grid-detection rates, classifier accuracy and confusion matrices, and end-to-end solve counts have not yet been reported.
-- The current image path and several processing parameters are fixed in the notebook; more varied photos may require tuning.
+The notebook displays intermediate image-processing results, classifier comparisons, confusion matrices, and the solved Sudoku. Successful runs save the completed image as sudoku_solved_overlay.png.
 
-The implementation is an initial straight-photo pipeline, not yet the complete Sudoku reader described in the project goal.
+## Limitations
+
+Although the system performed successfully on the collected dataset, unusual grid layouts, heavy perspective distortion, poor lighting, and unfamiliar digit fonts may affect performance. Incorrectly recognized digits can also produce invalid puzzles, which the backtracking solver rejects.
