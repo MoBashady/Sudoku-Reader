@@ -6,7 +6,7 @@ A computer vision project developed using Python and OpenCV that automatically d
 
 The notebook, [`sudoku_reader.ipynb`](./sudoku_reader.ipynb), currently:
 
-1. Loads `data/img1.jpg`, converts it to grayscale, and smooths it with a Gaussian blur.
+1. Loads the sudoku puzzle, converts it to grayscale, and smooths it with a Gaussian blur.
 2. Uses adaptive thresholding, Canny edges, and the Hough transform to analyze the grid.
 3. Estimates the grid corners, applies a perspective warp, and divides the result into 81 cells.
 4. Thresholds and morphologically cleans each cell.
@@ -17,8 +17,7 @@ The notebook, [`sudoku_reader.ipynb`](./sudoku_reader.ipynb), currently:
 ## Dataset
 The dataset contains 15 photographs of different printed Sudoku puzzles taken under varying camera angles and lighting conditions. Puzzles 1-10 are used for classifier training, and puzzles 11-15 are used for held out evaluation
 
-
-On the current `img1.jpg` sample, the blank-cell detector reports 48 empty cells and 33 marked cells. This is a blank-versus-marked check only; it does not identify which digit is present.
+The project uses 15 photographs of printed Sudoku puzzles, stored in photos/
 
 ## Setup
 
@@ -32,11 +31,11 @@ Restart the kernel after installation, then run the notebook cells from top to b
 
 ## Running the notebook
 
-The notebook initially loads:
-image_path = "data/img1.jpg"
+The notebook should load a photograph from the photos/ folder, for example:
 
-To test another Sudoku photograph, change the path, for example:
-image_path = "photos/sudoku11.jpeg"
+image_path = "photos/sudoku13.jpeg"
+
+Change image_path to any of photos/sudoku01.jpeg through photos/sudoku15.jpeg to process a different collected puzzle.
 
 For classifier training and evaluation, the project uses:
 photos_manifest.csv — identifies image paths, puzzle IDs, and training/testing splits.
