@@ -1,0 +1,16 @@
+image_path,puzzle_id,split
+photos/sudoku01.jpeg,01,train
+photos/sudoku02.jpeg,02,train
+photos/sudoku03.jpeg,03,train
+photos/sudoku04.jpeg,04,train
+photos/sudoku05.jpeg,05,train
+photos/sudoku06.jpeg,06,train
+photos/sudoku07.jpeg,07,train
+photos/sudoku08.jpeg,08,train
+photos/sudoku09.jpeg,09,train
+photos/sudoku10.jpeg,10,train
+photos/sudoku11.jpeg,11,test
+photos/sudoku12.jpeg,12,test
+photos/sudoku13.jpeg,13,test
+photos/sudoku14.jpeg,14,test
+photos/sudoku15.jpeg,15,test
