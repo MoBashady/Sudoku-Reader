@@ -33,9 +33,9 @@ Restart the kernel after installation, then run the notebook cells from top to b
 
 The notebook should load a photograph from the photos/ folder, for example:
 
-image_path = "photos/sudoku13.jpeg"
+image_path = "dataset/sudoku13.jpeg"
 
-Change image_path to any of photos/sudoku01.jpeg through photos/sudoku15.jpeg to process a different collected puzzle.
+Change image_path to any of dataset/sudoku01.jpeg through dataset/sudoku15.jpeg to process a different collected puzzle.
 
 For classifier training and evaluation, the project uses:
 photos_manifest.csv — identifies image paths, puzzle IDs, and training/testing splits.
